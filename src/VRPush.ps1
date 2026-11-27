@@ -14,9 +14,10 @@ Add-Type -AssemblyName System.Windows.Forms, System.Drawing, System.Web.Extensio
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}
 
 . (Join-Path $PSScriptRoot "Config.ps1")
-. (Join-Path $PSScriptRoot "Export.ps1")
-. (Join-Path $PSScriptRoot "Casques.ps1")
-. (Join-Path $PSScriptRoot "Injection.ps1")
+. (Join-Path $PSScriptRoot "export\Lecture.ps1")
+. (Join-Path $PSScriptRoot "export\Analyse.ps1")
+. (Join-Path $PSScriptRoot "adb\Casques.ps1")
+. (Join-Path $PSScriptRoot "injection\Travail.ps1")
 
 if ($Analyser) {
     $chrono = [Diagnostics.Stopwatch]::StartNew()
@@ -27,4 +28,4 @@ if ($Analyser) {
     exit 0
 }
 
-. (Join-Path $PSScriptRoot "Fenetre.ps1")
+. (Join-Path $PSScriptRoot "interface\Fenetre.ps1")

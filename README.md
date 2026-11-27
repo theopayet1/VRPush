@@ -166,9 +166,9 @@ installé par VRPush dans chaque casque.
 
 ```mermaid
 flowchart LR
-    A[Export Sphere<br/>dossier ou .zip] --> B[Export.ps1<br/>analyse]
-    B --> C[Fenetre.ps1<br/>interface]
-    C --> D[Injection.ps1<br/>arrière-plan]
+    A[Export Sphere<br/>dossier ou .zip] --> B[export/<br/>lecture et analyse]
+    B --> C[interface/<br/>fenêtre]
+    C --> D[injection/<br/>arrière-plan]
     D --> E[adb<br/>USB]
     E --> F[Casque<br/>lecteur VR]
 ```
@@ -182,13 +182,25 @@ VRPush/
 ├── app/
 │   └── lecteur-vr.apk      Lecteur VR installé dans les casques
 ├── src/
-│   ├── VRPush.ps1          Point d'entrée
+│   ├── VRPush.ps1          Point d'entrée de la fenêtre
+│   ├── Chaine.ps1          Point d'entrée du mode chaîne
 │   ├── Config.ps1          Réglages communs (chemins, identifiants, journal)
-│   ├── Export.ps1          Lecture et analyse d'un export Sphere
-│   ├── Casques.ps1         Accès adb et état des casques branchés
-│   ├── Injection.ps1       Étapes d'injection (runspace)
-│   ├── Fenetre.ps1         Interface Windows Forms
-│   └── Chaine.ps1          Mode chaîne
+│   ├── adb/
+│   │   └── Casques.ps1     Accès adb et état des casques branchés
+│   ├── export/
+│   │   ├── Lecture.ps1     Trouve et décompresse simulation.sphere
+│   │   └── Analyse.ps1     Scènes, images à envoyer, éléments non pris en charge
+│   ├── injection/
+│   │   └── Travail.ps1     Étapes d'injection, en arrière-plan (runspace)
+│   ├── interface/
+│   │   ├── Fenetre.ps1     Assemble et affiche la fenêtre
+│   │   ├── Formulaire.ps1  Fenêtre, icône, en-tête
+│   │   ├── Panneaux.ps1    Panneaux Casques, Scénario, Options, journal
+│   │   ├── Scenario.ps1    Choix et analyse du scénario
+│   │   ├── ListeCasques.ps1 Liste des casques rafraîchie
+│   │   └── Lancement.ps1   Lancement et suivi d'une injection
+│   └── chaine/
+│       └── Deploiement.ps1 Installation sur un casque en mode chaîne
 ├── outils/                 Android Platform Tools (adb)
 └── ressources/             Logo (SVG + PNG), icône, capture
 ```
